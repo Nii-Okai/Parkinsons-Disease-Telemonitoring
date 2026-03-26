@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parkinson's Prediction Model</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <!-- <div class="tag">Azure ML · Inference Endpoint</div> -->
+    <h1>Parkinson's <span>Prediction</span> Model</h1>
+    <div class="header-rule"></div>
+    <p class="subtitle">Send voice &amp; biomarker features to the deployed Azure ML endpoint and receive a Parkinson's disease prediction score.</p>
+  </header>
+
+  <!-- Proxy Configuration -->
+  <div class="config-section">
+    <div class="section-label">Proxy Configuration</div>
+    <div class="config-grid">
+      <div class="field full">
+        <label>Proxy URL</label>
+        <input type="text" id="endpointUrl" value="http://localhost:3000/predict" />
+      </div>
+    </div>
+    <!-- <div style="margin-top:12px;font-size:10px;color:var(--text-dim);line-height:1.7;">
+      API key &amp; Azure URL are configured in <code style="color:var(--accent)">server.py</code> — not exposed to the browser.
+    </div> -->
+  </div>
+
+  <!-- Input Features -->
+  <div class="params-section">
+    <div class="section-label">Input Features</div>
+    <div class="preset-bar">
+      <span class="preset-label">Presets:</span>
+      <button class="preset-btn" onclick="loadPreset('default')">Sample (Positive)</button>
+      <button class="preset-btn" onclick="loadPreset('clear')">Clear All</button>
+    </div>
+    <div class="params-grid" id="paramsGrid"></div>
+  </div>
+
+  <!-- Auto-computed Features -->
+  <div class="params-section" style="margin-top:-12px;">
+    <div class="section-label">Auto-computed Features</div>
+    <p style="font-size:10px;color:var(--text-dim);margin-bottom:14px;line-height:1.6;">
+      These values are derived automatically from the inputs above and sent to the model. They update in real time.
+    </p>
+    <div class="params-grid" id="derivedGrid"></div>
+  </div>
+
+  <!-- Payload Preview -->
+  <button class="payload-toggle" onclick="togglePayload()">&#9654; Preview request payload</button>
+  <div class="payload-preview" id="payloadPreview"></div>
+
+  <!-- Run -->
+  <button class="run-btn" id="runBtn" onclick="runPrediction()">
+    <span class="btn-text">Run Prediction</span>
+    <span class="spinner"></span>
+  </button>
+
+  <!-- Result -->
+  <div class="result-section" id="resultSection">
+    <div class="result-header">
+      <div class="result-status">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">&#8212;</span>
+      </div>
+      <span style="font-size:10px;color:var(--text-dim)" id="resultTimestamp"></span>
+    </div>
+    <div class="result-body" id="resultBody"></div>
+  </div>
+
+  <!-- Disclaimer -->
+  <!-- <div class="disclaimer">
+    <strong>&#9888; Clinical Disclaimer:</strong> This tool is for research and demonstration purposes only.
+    Predictions should not be used for medical diagnosis. Always consult a qualified healthcare professional.
+  </div> -->
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
